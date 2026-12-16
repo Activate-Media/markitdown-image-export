@@ -1,6 +1,7 @@
 # markitdown-image-export
 
 [![Tests](https://github.com/Activate-Media/markitdown-image-export/actions/workflows/tests.yml/badge.svg)](https://github.com/Activate-Media/markitdown-image-export/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/markitdown-image-export)](https://pypi.org/project/markitdown-image-export/)
 
 A [markitdown](https://github.com/microsoft/markitdown) plugin that exports images embedded in documents as files and links them from the Markdown.
 
@@ -38,7 +39,7 @@ Images keep their format (the file extension is derived from the MIME type or fi
 ## Installation
 
 ```bash
-pip install git+https://github.com/Activate-Media/markitdown-image-export
+pip install markitdown-image-export
 ```
 
 From a checkout, with test dependencies:
