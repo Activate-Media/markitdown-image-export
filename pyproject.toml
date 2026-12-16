@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markitdown-image-export"
+version = "0.1.0"
+description = "markitdown plugin that exports embedded images as files and links them in the Markdown (local, no LLM, no OCR)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Activate Media GmbH" }]
+maintainers = [{ name = "Alexander Schell" }]
+requires-python = ">=3.10"
+keywords = ["markitdown", "markitdown-plugin", "markdown", "pdf", "images", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+# The plugin overrides markitdown's _image_to_html hook and subclasses its converters.
+# Both are internal APIs, so the supported markitdown range is kept narrow.
+dependencies = [
+    "markitdown[pdf,docx,pptx,xlsx]>=0.1.10,<0.2",
+    "pdfplumber",
+    "pypdfium2>=4",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "python-docx", "reportlab"]
+
+[project.urls]
+Homepage = "https://github.com/Activate-Media/markitdown-image-export"
+Issues = "https://github.com/Activate-Media/markitdown-image-export/issues"
+
+[project.entry-points."markitdown.plugin"]
+image_export = "markitdown_image_export"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

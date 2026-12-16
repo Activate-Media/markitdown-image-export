@@ -1,0 +1,16 @@
+# local documents and results
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+.DS_Store
