@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "markitdown-image-export"
-version = "0.1.0"
+version = "0.1.1"
 description = "markitdown plugin that exports embedded images as files and links them in the Markdown (local, no LLM, no OCR)"
 readme = "README.md"
 license = "MIT"
